@@ -8,9 +8,9 @@
   <title>Motion Potion — Kyle Parsons, Motion & Design</title>
   <link rel="icon" href="./assets/potion-still.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=kyle-first-1">
+  <link rel="stylesheet" href="./styles.css?v=comfort-1">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-  <script type="module" src="./app.js?v=kyle-first-1"></script>
+  <script type="module" src="./app.js?v=comfort-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,6 +64,10 @@
           </div>
           <iframe class="work-demo-frame" src="./work/lossnay/index.html" title="Residential Ducted Lossnay interactive demo" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
         </section>
+        <button class="project project-featured" id="comfort-app" data-project="comfort" aria-label="Watch Comfort App tutorials: Create an account and Set up zones" aria-haspopup="dialog">
+          <span class="project-image"><img src="./assets/comfort-account.jpg" alt="Comfort App account setup on a phone" loading="lazy" width="1600" height="900"></span>
+          <span class="project-caption"><span><strong>Comfort App</strong><span>Account and zone setup</span></span><span class="project-runtime" aria-hidden="true">2 tutorials</span></span>
+        </button>
         <button class="project project-wide" data-project="filth" aria-label="Watch Bread & Butter: Introducing Filth">
           <span class="project-image"><img src="./assets/filth.jpg" alt="Bread & Butter Filth pickleball paddle film" loading="lazy" width="1920" height="1080"></span>
           <span class="project-caption"><span><strong>Bread & Butter</strong><span>Filth paddle launch</span></span><span class="project-runtime" aria-hidden="true">0:33</span></span>
@@ -149,6 +153,15 @@
   </main>
   <footer class="wrap"><a class="footer-brand" href="#">motion potion <span>by Kyle Parsons</span></a><span>Made with intention. And a little play.</span><span>© 2026 Kyle Parsons</span></footer>
 
-  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><div><p class="eyebrow" id="dialog-category"></p><h2 id="dialog-title"></h2></div><button class="dialog-close" aria-label="Close project">✕</button></div><video id="project-video" controls playsinline preload="none"></video><p class="video-error" hidden>The video couldn’t load. </p><p id="dialog-description"></p></dialog>
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top">
+      <div><p class="eyebrow" id="dialog-category"></p><h2 id="dialog-title"></h2></div>
+      <button class="dialog-close" aria-label="Close project">✕</button>
+    </div>
+    <div class="tutorial-picker" role="group" aria-label="Choose a tutorial" hidden></div>
+    <video id="project-video" controls playsinline preload="none"></video>
+    <p class="video-error" hidden>The video couldn’t load.</p>
+    <p id="dialog-description" aria-live="polite"></p>
+  </dialog>
 </body>
 </html>

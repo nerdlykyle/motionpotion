@@ -150,6 +150,13 @@ import('./character.js').then(async ({ createCharacter }) => {
 
 const projects = {
   lossnay: { title: 'Lossnay — Residential Launch', category: 'PRODUCT LAUNCH', description: 'A residential launch film for Lossnay, combining product animation, a home cutaway, and installation footage.', poster: './assets/lossnay.jpg', video: './assets/videos/lossnay.mp4' },
+  comfort: {
+    title: 'Comfort App', category: 'APP TUTORIALS',
+    tutorials: [
+      { title: 'Create an account', duration: '0:25', poster: './assets/comfort-account.jpg', video: './assets/videos/comfort-account.mp4', description: 'Create your account, verify your email and add your first location.' },
+      { title: 'Set up zones', duration: '0:41', poster: './assets/comfort-zones.jpg', video: './assets/videos/comfort-zones.mp4', description: 'Connect your equipment to Wi-Fi and give each zone a name.' }
+    ]
+  },
   filth: { title: 'Bread & Butter — Introducing Filth', category: 'PRODUCT FILM', description: 'A product introduction for Bread & Butter Pickleball’s Filth paddle.', poster: './assets/filth.jpg', video: './assets/videos/filth.mp4' },
   go: { title: 'GO! Curriculum', category: 'ANIMATED EXPLAINER', description: 'An animated introduction to GO! Curriculum for youth programs.', poster: './assets/go-curriculum.jpg', video: './assets/videos/go.mp4' },
   urjanet: { title: 'Urjanet', category: 'BRAND STORY / EXPLAINER', description: 'A provider engagement explainer for Urjanet.', poster: './assets/urjanet.jpg', video: './assets/videos/urjanet.mp4' },
@@ -205,21 +212,54 @@ for (const button of document.querySelectorAll('[data-project]')) {
 reducedMotion.addEventListener('change', stopPreview);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopPreview(); });
 
+const tutorialPicker = dialog.querySelector('.tutorial-picker');
+function playFilm(film) {
+  dialog.querySelector('#dialog-description').textContent = film.description;
+  dialog.querySelector('.video-error').hidden = true;
+  video.setAttribute('aria-label', film.title);
+  video.poster = film.poster;
+  video.loop = Boolean(film.loop);
+  video.src = film.video;
+  video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+}
+
+function setTutorials(tutorials = []) {
+  tutorialPicker.replaceChildren();
+  tutorialPicker.hidden = !tutorials.length;
+  for (const [index, film] of tutorials.entries()) {
+    const choice = document.createElement('button');
+    choice.type = 'button';
+    choice.setAttribute('aria-controls', video.id);
+    choice.setAttribute('aria-pressed', String(index === 0));
+    choice.textContent = film.title;
+    const length = document.createElement('span');
+    length.textContent = film.duration;
+    choice.append(length);
+    choice.addEventListener('click', () => {
+      if (choice.getAttribute('aria-pressed') === 'true' && !video.ended && !video.error) {
+        if (video.paused) video.play().catch(() => {});
+        return;
+      }
+      for (const option of tutorialPicker.children) {
+        option.setAttribute('aria-pressed', String(option === choice));
+      }
+      playFilm(film);
+    });
+    tutorialPicker.append(choice);
+  }
+}
+
 let lastProject;
 document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
   const project = projects[button.dataset.project];
   stopPreview();
   lastProject = button;
-  document.querySelector('#dialog-title').textContent = project.title;
-  document.querySelector('#dialog-category').textContent = project.category;
-  document.querySelector('#dialog-description').textContent = project.description;
-  document.querySelector('.video-error').hidden = true;
-  video.poster = project.poster;
-  video.loop = Boolean(project.loop);
-  video.src = project.video;
+  dialog.querySelector('#dialog-title').textContent = project.title;
+  dialog.querySelector('#dialog-category').textContent = project.category;
+  setTutorials(project.tutorials);
   dialog.showModal();
   document.body.classList.add('modal-open');
-  video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+  playFilm(project.tutorials?.[0] ?? project);
 }));
 video.addEventListener('error', () => { document.querySelector('.video-error').hidden = false; });
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());

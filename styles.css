@@ -152,3 +152,30 @@ dialog{border:0;background:var(--paper);color:var(--ink);border-radius:12px;widt
 .contact-form-footer .contact-send{white-space:nowrap}
 @media(max-width:370px){.contact-form-footer .contact-send{padding-inline:6px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.hero-period::after{animation:none}}
+
+/* The two tutorials share a player. Keep both choices above it on phones. */
+.tutorial-picker:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.tutorial-picker button{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  color:var(--ink);background:#eeebdf;border:0;border-bottom:3px solid #d7d2c1;
+  border-radius:12px;padding:13px 18px;min-height:48px;text-align:left;
+  font:700 15px/1.25 var(--display);transition:transform .17s ease-out,border-color .17s
+}
+.tutorial-picker button[aria-pressed=true]{background:var(--yellow);border-color:#deb835}
+.tutorial-picker button:hover{transform:translateY(2px);border-color:transparent}
+.tutorial-picker span{font:400 13px var(--body);font-variant-numeric:tabular-nums}
+@media(max-width:580px){
+  .tutorial-picker:not([hidden]){gap:8px;margin-bottom:12px}
+  .tutorial-picker button{display:grid;grid-template-rows:1fr auto;align-items:start;gap:4px;font-size:14px;padding:10px}
+  .tutorial-picker span{font-size:12px}
+}
+@media(min-width:761px) and (min-height:551px){
+  #project-dialog:has(.tutorial-picker:not([hidden])){max-height:96dvh;width:min(940px,calc(100% - 36px),calc((96dvh - 255px) * 16 / 9 + 56px))}
+}
+@media(max-height:550px) and (orientation:landscape){
+  #project-dialog:has(.tutorial-picker:not([hidden])){max-height:98dvh;padding:12px 18px}
+  .dialog-top:has(+ .tutorial-picker:not([hidden])){margin-bottom:8px}
+  .dialog-top:has(+ .tutorial-picker:not([hidden])) .eyebrow{display:none}
+  .tutorial-picker:not([hidden]){margin-bottom:8px}
+  .tutorial-picker:not([hidden]) + video{max-height:calc(98dvh - 142px)}
+}
