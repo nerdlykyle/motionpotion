@@ -163,9 +163,52 @@ const projects = {
 };
 const dialog = document.querySelector('#project-dialog');
 const video = document.querySelector('#project-video');
+// Keep the full film for clicks. Fetch one small silent excerpt only on intent.
+const preview = document.createElement('video');
+preview.className = 'project-preview';
+preview.setAttribute('aria-hidden', 'true');
+preview.muted = true;
+preview.playsInline = true;
+preview.loop = true;
+let previewTimer;
+let previewOwner;
+function stopPreview() {
+  clearTimeout(previewTimer);
+  previewOwner = null;
+  preview.classList.remove('is-playing');
+  preview.pause();
+  preview.remove();
+}
+function showPreview(button) {
+  if (reducedMotion.matches || navigator.connection?.saveData || dialog.open || previewOwner === button) return;
+  stopPreview();
+  previewOwner = button;
+  previewTimer = setTimeout(() => {
+    preview.src = './assets/videos/previews/' + button.dataset.project + '.mp4';
+    button.querySelector('.project-image').append(preview);
+    preview.play().then(() => {
+      if (previewOwner === button) preview.classList.add('is-playing');
+    }).catch(() => { /* The poster remains visible if playback is blocked. */ });
+  }, 140);
+}
+for (const button of document.querySelectorAll('[data-project]')) {
+  button.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') showPreview(button);
+  });
+  button.addEventListener('focus', () => {
+    if (button.matches(':focus-visible')) showPreview(button);
+  });
+  for (const event of ['pointerleave', 'blur']) {
+    button.addEventListener(event, () => { if (previewOwner === button) stopPreview(); });
+  }
+}
+reducedMotion.addEventListener('change', stopPreview);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopPreview(); });
+
 let lastProject;
 document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
   const project = projects[button.dataset.project];
+  stopPreview();
   lastProject = button;
   document.querySelector('#dialog-title').textContent = project.title;
   document.querySelector('#dialog-category').textContent = project.category;
